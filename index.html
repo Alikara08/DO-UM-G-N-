@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İyi ki Doğdun Sevilay Abla! 🎉</title>
+  <style>
+    :root{
+      --bg1:#0f1020; --bg2:#1a0f2e; --bg3:#320f48; --accent:#ffb703; --accent2:#ff4d6d; --accent3:#00f5d4; --white:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--white);
+      overflow:hidden;
+      background: radial-gradient(1200px 800px at 20% 20%, rgba(255,255,255,.08), transparent 60%),
+                  radial-gradient(1000px 900px at 80% 30%, rgba(255,255,255,.06), transparent 60%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2) 40%, var(--bg3));
+      background-size: 200% 200%;
+      animation: bgShift 14s ease-in-out infinite;
+    }
+    @keyframes bgShift{0%{background-position:0% 0%}50%{background-position:100% 100%}100%{background-position:0% 0%}}
+
+    /* Subtle twinkle */
+    .twinkles::before{
+      content:""; position:fixed; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:.75;
+      background-image: radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,.4), transparent 50%),
+                        radial-gradient(2px 2px at 70% 60%, rgba(255,255,255,.25), transparent 50%),
+                        radial-gradient(2px 2px at 40% 80%, rgba(255,255,255,.35), transparent 50%),
+                        radial-gradient(1.5px 1.5px at 85% 25%, rgba(255,255,255,.3), transparent 50%),
+                        radial-gradient(1.5px 1.5px at 10% 75%, rgba(255,255,255,.2), transparent 50%);
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle{from{filter:brightness(1)}to{filter:brightness(1.7)}}
+
+    .container{
+      position:relative; z-index:2; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 2rem;
+    }
+
+    h1{
+      font-size: clamp(2.2rem, 6vw + 1rem, 5rem);
+      line-height:1.1; margin:0 0 .4rem 0; font-weight:800; letter-spacing:.02em;
+      background: conic-gradient(from 180deg, #ffe066, #ff006e, #3a86ff, #06d6a0, #ffe066);
+      -webkit-background-clip:text; background-clip:text; color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(255,255,255,.25));
+      animation: hue 8s linear infinite;
+    }
+    @keyframes hue{to{filter:hue-rotate(360deg) drop-shadow(0 6px 22px rgba(255,255,255,.25));}}
+
+    .subtitle{
+      font-size: clamp(1rem, 2.5vw + .4rem, 1.5rem);
+      opacity:.9; margin-bottom: 1.25rem;
+    }
+
+    .glow-badge{
+      display:inline-block; padding:.4rem .8rem; border-radius:999px; font-weight:700; letter-spacing:.06em;
+      background: linear-gradient(90deg, rgba(255,255,255,.15), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 0 0 2px rgba(255,255,255,.06), 0 0 22px rgba(255, 183, 3, .35), inset 0 0 24px rgba(255,255,255,.08);
+      margin-bottom:1rem; text-transform:uppercase;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn{
+      appearance:none; border:none; cursor:pointer; margin-top: 1rem; font-weight:700;
+      padding: .9rem 1.1rem; border-radius: 14px; font-size:1rem; letter-spacing:.02em;
+      color:#0f0f14; background: linear-gradient(135deg, #fff8e1, #ffe082);
+      box-shadow: 0 10px 25px rgba(255, 208, 0, .35), inset 0 -4px 0 rgba(0,0,0,.08);
+      transition: transform .12s ease, box-shadow .2s ease, filter .2s ease; user-select:none;
+    }
+    .btn:hover{transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 34px rgba(255, 208, 0, .45)}
+    .btn:active{transform: translateY(0) scale(.99)}
+
+    /* Floating balloons */
+    .balloons{position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden}
+    .balloon{position:absolute; bottom:-15vh; width: clamp(22px, 3vw, 42px); aspect-ratio: 1/1.25; border-radius:50% 50% 45% 55% / 55% 55% 45% 45%;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.75), rgba(255,255,255,.15) 25%, var(--c) 26%);
+      box-shadow: inset -8px -12px 20px rgba(0,0,0,.15); animation: floatUp var(--d) linear infinite; transform:translateX(-50%);
+    }
+    .balloon::after{content:""; position:absolute; bottom:-14px; left:50%; width:2px; height:38px; background:rgba(255,255,255,.3); transform:translateX(-50%);}
+    @keyframes floatUp{
+      0%{transform: translate(-50%, 0) rotate(0deg)}
+      50%{transform: translate(calc(-50% + var(--sway)), -55vh) rotate(2deg)}
+      100%{transform: translate(calc(-50% - var(--sway)), -120vh) rotate(-2deg)}
+    }
+
+    /* Confetti canvas */
+    canvas#confetti{position:fixed; inset:0; z-index:2; pointer-events:none}
+
+    /* Firework rings */
+    .ring{position:fixed; border-radius:50%; border:2px solid rgba(255,255,255,.85); transform: translate(-50%, -50%) scale(.2); opacity:0; pointer-events:none; z-index:2}
+    .ring.pop{animation: ring .9s ease-out forwards}
+    @keyframes ring{0%{opacity:1} 60%{opacity:1} 100%{opacity:0; transform: translate(-50%, -50%) scale(3)}}
+
+    /* Footer note */
+    .footer{position:fixed; right:10px; bottom:10px; font-size:.85rem; opacity:.65}
+    .footer a{color:#ffd166; text-decoration:none; border-bottom:1px dashed rgba(255,209,102,.55)}
+  </style>
+</head>
+<body class="twinkles">
+  <div class="balloons" id="balloons"></div>
+  <canvas id="confetti"></canvas>
+
+  <div class="container">
+    <span class="glow-badge">🎂 Doğum Günü Özel</span>
+    <h1>İYİ Kİ DOĞDUN <span id="name">SEVİLAY ABLA</span>!</h1>
+    <div class="subtitle">Sağlık, mutluluk ve bol kahkahalı yıllar dileriz! ✨</div>
+    <button class="btn" id="partyBtn">Partiyi Başlat 🎉</button>
+  </div>
+
+  <div class="footer">İsmi değiştirmek için kodda <code>const NAME</code> değerini düzenle.</div>
+
+  <script>
+    // === Ayarlar ===
+    const NAME = "SEVİLAY ABLA"; // Burayı değiştirerek ismi özelleştirebilirsin
+    const BALLOON_COUNT = 22;
+
+    document.getElementById('name').textContent = NAME;
+
+    // === Balonlar ===
+    const balloonWrap = document.getElementById('balloons');
+    const colors = ['#ff4d6d','#ffd166','#06d6a0','#4cc9f0','#f72585','#b5179e','#7209b7','#4895ef','#00f5d4'];
+    for(let i=0;i<BALLOON_COUNT;i++){
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      const left = Math.random()*100;
+      const delay = Math.random()*-12;
+      const dur = 12 + Math.random()*10;
+      const sway = (Math.random()>.5?1:-1) * (10 + Math.random()*40) + 'px';
+      b.style.left = left + 'vw';
+      b.style.animationDelay = delay+'s';
+      b.style.setProperty('--d', dur+'s');
+      b.style.setProperty('--sway', sway);
+      b.style.setProperty('--c', colors[i%colors.length]);
+      balloonWrap.appendChild(b);
+    }
+
+    // === Konfeti (Canvas) ===
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W, H; function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; } resize(); addEventListener('resize', resize);
+
+    const pieces = []; const shapes = ['r','c'];
+    function spawnConfetti(x, y, count=180){
+      for(let i=0;i<count;i++){
+        const size = 4 + Math.random()*8;
+        pieces.push({
+          x, y,
+          vx: (Math.random()-0.5)*8,
+          vy: (Math.random()-1.2)*9,
+          g: .18 + Math.random()*.12,
+          a: Math.random()*Math.PI,
+          va: (Math.random()-.5)*0.3,
+          s: size,
+          c: colors[(Math.random()*colors.length)|0],
+          sh: shapes[(Math.random()*shapes.length)|0],
+          life: 0,
+        });
+      }
+    }
+
+    function tick(){
+      ctx.clearRect(0,0,W,H);
+      for(let i=pieces.length-1;i>=0;i--){
+        const p = pieces[i];
+        p.vx *= .995; p.vy += p.g; p.x += p.vx; p.y += p.vy; p.a += p.va; p.life++;
+        // Draw
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.a);
+        ctx.fillStyle = p.c;
+        if(p.sh==='r') ctx.fillRect(-p.s/2, -p.s/2, p.s, p.s*0.6);
+        else { ctx.beginPath(); ctx.arc(0,0,p.s/2,0,Math.PI*2); ctx.fill(); }
+        ctx.restore();
+        // Remove off-screen
+        if(p.y > H + 40 || p.x < -40 || p.x > W + 40) pieces.splice(i,1);
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    // === Firework ring ===
+    function ringAt(x,y){
+      const r = document.createElement('div');
+      r.className = 'ring pop';
+      r.style.left = x+'px'; r.style.top = y+'px';
+      r.style.width = '12px'; r.style.height = '12px';
+      r.style.borderColor = colors[(Math.random()*colors.length)|0];
+      document.body.appendChild(r);
+      setTimeout(()=> r.remove(), 900);
+    }
+
+    // === Etkileşimler ===
+    const partyBtn = document.getElementById('partyBtn');
+    function grandFinale(){
+      const bursts = 8;
+      for(let i=0;i<bursts;i++){
+        setTimeout(()=>{
+          const x = (innerWidth* (0.15 + Math.random()*0.7))|0;
+          const y = (innerHeight* (0.25 + Math.random()*0.4))|0;
+          spawnConfetti(x, y, 200);
+          ringAt(x,y);
+        }, i*240);
+      }
+    }
+
+    partyBtn.addEventListener('click', ()=>{
+      grandFinale();
+      partyBtn.disabled = true;
+      partyBtn.textContent = 'Kutlama Başladı! 🥳';
+      setTimeout(()=>{ partyBtn.disabled=false; partyBtn.textContent='Tekrar Patlat 🎆'; }, 2600);
+    });
+
+    // İlk açılışta küçük bir hoşgeldin yağısı
+    setTimeout(()=>{
+      spawnConfetti(innerWidth*0.5, innerHeight*0.35, 160);
+      ringAt(innerWidth*0.5, innerHeight*0.35);
+    }, 600);
+
+    // Ekrana tıklayınca mini patlama
+    addEventListener('click', (e)=>{
+      if(e.target === partyBtn) return;
+      spawnConfetti(e.clientX, e.clientY, 90);
+      ringAt(e.clientX, e.clientY);
+    });
+  </script>
+</body>
+</html>
